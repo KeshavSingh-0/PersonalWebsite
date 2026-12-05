@@ -45,14 +45,6 @@ window.SITE = {
       photos: [],
     },
     {
-      when: 'aug 2026 – may 2030 (expected)',
-      title: 'B.S. Computer Science, minor in robotics',
-      detail: 'The University of Texas at Austin · Robotics Honors program. Focused on machine learning and data visualization.',
-      photos: [
-        { src: 'assets/about/education/UTtower.jpeg', caption: 'UT Austin tower', alt: 'The UT Austin tower' },
-      ],
-    },
-    {
       when: 'aug 2025 – apr 2026',
       title: 'data science intern, Bedrock Data Solutions',
       detail: 'one or two lines on what you did',
@@ -79,10 +71,31 @@ window.SITE = {
         { src: 'assets/about/experience/tutor.jpeg', alt: 'Tutoring at Hill Country College Prep' },
       ],
     },
+  ],
+
+  /* ---------- Education ----------
+     Shown two ways: as coloured boxes beside the experience list (clicking one jumps
+     to the Education section), and in full in that section.
+     theme:   'ut' = UT burnt orange and white, 'hc' = Hill Country blue
+     current: true adds an "in progress" tag */
+  education: [
     {
+      theme: 'ut',
+      current: true,
+      school: 'UT Austin',
+      when: 'aug 2026 – may 2030 (expected)',
+      title: 'The University of Texas at Austin',
+      detail: 'B.S. Computer Science, minor in robotics. Robotics Honors program, focused on machine learning and data visualization.',
+      photos: [
+        { src: 'assets/about/education/UTtower.jpeg', caption: 'UT Austin tower', alt: 'The UT Austin tower' },
+      ],
+    },
+    {
+      theme: 'hc',
+      school: 'Hill Country Prep',
       when: 'aug 2022 – may 2026',
-      title: 'valedictorian, Hill Country College Preparatory High School',
-      detail: '4.0 GPA, ranked 1st of 41. Robotics and data-science projects, competitions, and clubs.',
+      title: 'Hill Country College Preparatory High School',
+      detail: 'Valedictorian. 4.0 GPA, ranked 1st of 41. Robotics and data-science projects, competitions, and clubs.',
       photos: [
         { src: 'assets/about/education/hill-country.jpg', alt: 'Hill Country College Prep' },
       ],

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keshav Singh</title>
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
   body{margin:0;background:#fbfaf7;color:#1a1a1a;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
   main{max-width:640px;margin:0 auto;padding:48px 20px 24px}
@@ -19,12 +19,13 @@
   .jl{transform:rotate(calc(var(--g)*-1))} .jr{transform:rotate(var(--g))}
   svg a text{font-size:20px;fill:#1a1a1a;text-decoration:underline;text-underline-offset:4px}
   svg a:hover text,svg a:focus text{fill:#b5401f}
-  svg:has(.l-projects:hover) .arm,svg:has(.l-projects:focus) .arm,.p-projects .arm{--s:-52.7deg;--e:-49.5deg}
-  svg:has(.l-experience:hover) .arm,svg:has(.l-experience:focus) .arm,.p-experience .arm{--s:-22.7deg;--e:-49.5deg}
-  svg:has(.l-research:hover) .arm,svg:has(.l-research:focus) .arm,.p-research .arm{--s:7.3deg;--e:-49.5deg}
-  svg:has(.l-about:hover) .arm,svg:has(.l-about:focus) .arm,.p-about .arm{--s:-7.3deg;--e:49.5deg}
-  svg:has(.l-resume:hover) .arm,svg:has(.l-resume:focus) .arm,.p-resume .arm{--s:22.7deg;--e:49.5deg}
-  svg:has(.l-photos:hover) .arm,svg:has(.l-photos:focus) .arm,.p-photos .arm{--s:52.7deg;--e:49.5deg}
+  /* Poses follow the label positions around the arm (clockwise from top-left). */
+  svg:has(.l-about:hover) .arm,svg:has(.l-about:focus) .arm,.p-about .arm{--s:7.3deg;--e:-49.5deg}
+  svg:has(.l-experience:hover) .arm,svg:has(.l-experience:focus) .arm,.p-experience .arm{--s:-7.3deg;--e:49.5deg}
+  svg:has(.l-research:hover) .arm,svg:has(.l-research:focus) .arm,.p-research .arm{--s:22.7deg;--e:49.5deg}
+  svg:has(.l-projects:hover) .arm,svg:has(.l-projects:focus) .arm,.p-projects .arm{--s:52.7deg;--e:49.5deg}
+  svg:has(.l-photos:hover) .arm,svg:has(.l-photos:focus) .arm,.p-photos .arm{--s:-52.7deg;--e:-49.5deg}
+  svg:has(.l-resume:hover) .arm,svg:has(.l-resume:focus) .arm,.p-resume .arm{--s:-22.7deg;--e:-49.5deg}
   .grab .arm{--g:4deg}
   /* While the pointer is tracked, the arm uses a short ease so it keeps up with the mouse. */
   @media (prefers-reduced-motion:no-preference){
@@ -43,12 +44,12 @@
   <h1>Keshav Singh</h1>
   <p class="lede">I build robots and the software that runs them.</p>
   <svg viewBox="0 70 600 350" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
-    <a href="pages/projects.html" class="l-projects" data-p="projects"><text x="80" y="307" text-anchor="end">projects</text></a>
-    <a href="pages/experience.html" class="l-experience" data-p="experience"><text x="139" y="205" text-anchor="end">experience</text></a>
-    <a href="pages/research.html" class="l-research" data-p="research"><text x="241" y="146" text-anchor="middle">research</text></a>
-    <a href="pages/about.html" class="l-about" data-p="about"><text x="359" y="146" text-anchor="middle">about</text></a>
-    <a href="resume.pdf" class="l-resume" data-p="resume"><text x="461" y="205" text-anchor="start">resume</text></a>
-    <a href="pages/photos.html" class="l-photos" data-p="photos"><text x="520" y="307" text-anchor="start">photos</text></a>
+    <a href="pages/about.html" class="l-about" data-p="about"><text x="241" y="146" text-anchor="middle">about</text></a>
+    <a href="pages/experience.html" class="l-experience" data-p="experience"><text x="359" y="146" text-anchor="middle">experience</text></a>
+    <a href="pages/research.html" class="l-research" data-p="research"><text x="461" y="205" text-anchor="start">research</text></a>
+    <a href="pages/projects.html" class="l-projects" data-p="projects"><text x="520" y="307" text-anchor="start">projects</text></a>
+    <a href="pages/photos.html" class="l-photos" data-p="photos"><text x="80" y="307" text-anchor="end">photos</text></a>
+    <a href="resume.pdf" class="l-resume" data-p="resume"><text x="139" y="205" text-anchor="end">resume</text></a>
     <path class="ink" d="M240 398h120M252 398v-14h96v14M262 384v-12h76v12"/>
     <g class="arm" transform="translate(300 360)">
       <g class="rot sh">
@@ -70,12 +71,12 @@
     </g>
   </svg>
   <ul class="nav">
-    <li><a href="pages/projects.html" data-p="projects">projects</a></li>
+    <li><a href="pages/about.html" data-p="about">about</a></li>
     <li><a href="pages/experience.html" data-p="experience">experience</a></li>
     <li><a href="pages/research.html" data-p="research">research</a></li>
-    <li><a href="pages/about.html" data-p="about">about</a></li>
-    <li><a href="resume.pdf" data-p="resume">resume</a></li>
+    <li><a href="pages/projects.html" data-p="projects">projects</a></li>
     <li><a href="pages/photos.html" data-p="photos">photos</a></li>
+    <li><a href="resume.pdf" data-p="resume">resume</a></li>
   </ul>
   <footer><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#115;&#54;&#50;&#56;&#53;&#50;&#64;&#109;&#121;&#46;&#117;&#116;&#101;&#120;&#97;&#115;&#46;&#101;&#100;&#117;">contact</a> · <a href="https://github.com/KeshavSingh-0">github</a> · <a href="https://www.linkedin.com/in/keshav-us-singh">linkedin</a></footer>
 </main>

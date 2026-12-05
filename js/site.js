@@ -11,11 +11,12 @@
 
   var LOGO = '<svg viewBox="0 0 40 40"><path class="ink" d="M8 36h24M12 36v-4h16v4M20 32L14 18L28 9M28 9l4-2M28 9l3 3"/><circle cx="20" cy="32" r="2.5" class="ink"/><circle cx="14" cy="18" r="2.2" class="ink"/></svg>';
 
+  // Same order as the labels around the arm on the home page, clockwise from top-left.
   var NAV = [
-    ['projects', 'projects.html'],
+    ['about', 'about.html'],
     ['experience', 'experience.html'],
     ['research', 'research.html'],
-    ['about', 'about.html'],
+    ['projects', 'projects.html'],
     ['photos', 'photos.html'],
     ['resume', ROOT + 'resume.pdf']
   ];
@@ -54,6 +55,20 @@
     }).join('') + '</ul>';
   }
 
+  // Coloured school boxes beside the experience list. Each one links down to the Education section.
+  function eduRail() {
+    return '<aside class="edu-rail" aria-label="Education">' +
+      '<p class="edu-rail__label">education</p>' +
+      S.education.map(function (e) {
+        return '<a class="edu-box edu-box--' + e.theme + '" href="#education">' +
+          '<span class="edu-box__school">' + esc(e.school) + '</span>' +
+          '<span class="edu-box__when">' + esc(e.when) + '</span>' +
+          (e.current ? '<span class="edu-box__tag">in progress</span>' : '') +
+          '</a>';
+      }).join('') +
+      '</aside>';
+  }
+
   // ---------- header and footer (same on every page) ----------
   function header(current) {
     return '<header>' +
@@ -90,7 +105,8 @@
     experience: function () {
       return '<h1>experience</h1>' +
         '<p class="meta">where I\'ve worked and studied.</p>' +
-        timeline(S.experience) +
+        '<div class="exp">' + eduRail() + '<div>' + timeline(S.experience) + '</div></div>' +
+        '<section id="education"><h2>education</h2>' + timeline(S.education) + '</section>' +
         '<h2>leadership &amp; organizations</h2>' + timeline(S.leadership) +
         '<h2>awards</h2>' + timeline(S.awards);
     },
