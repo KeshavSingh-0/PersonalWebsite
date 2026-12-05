@@ -95,7 +95,7 @@
       '<nav>' + NAV.map(function (n) {
         return '<a href="' + n.href + '"' + (n.key === current ? ' aria-current="page"' : '') + '>' + n.label + '</a>';
       }).join('') +
-      '<button type="button" class="theme" data-theme-toggle>Dark</button></nav>' +
+      '</nav>' +
       '</header>';
   }
 
@@ -192,8 +192,6 @@
   if (masthead) masthead.outerHTML = header('');
   var footerSlot = document.getElementById('contact');
   if (footerSlot) footerSlot.outerHTML = contact();
-
-  if (window.themeLabels) window.themeLabels();
 
   openFromHash();
   window.addEventListener('hashchange', openFromHash);

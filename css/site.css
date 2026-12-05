@@ -1,25 +1,9 @@
 /* =====================================================================
    css/site.css: shared styles for every page, including the home page.
-   Colors live in the variables at the top. Light is the default; the
-   html[data-theme="dark"] block swaps them. js/theme.js does the switching.
+   The site is dark only. Colors live in the variables below.
    ===================================================================== */
 
 :root {
-  --bg: #fbfaf7;
-  --ink: #1a1a1a;
-  --soft: #444;
-  --muted: #555;
-  --accent: #b5401f;
-  --rule: #e4e1d9;
-  --card: #f4f2ec;
-  --placeholder: #8a8a8a;
-  --block: #e8e5dc;
-  --paper: #fbfaf7;
-  --track: #8a93a6;
-  color-scheme: light;
-}
-
-html[data-theme="dark"] {
   --bg: #151514;
   --ink: #ecebe6;
   --soft: #cfccc4;
@@ -83,19 +67,6 @@ header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18p
 header nav a { color: var(--muted); text-decoration: none; }
 header nav a:hover { color: var(--accent); }
 header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-/* Dark mode toggle, styled like a nav link */
-button.theme {
-  font: inherit;
-  font-size: 15px;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-button.theme:hover { color: var(--accent); }
-button.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 /* Small jump links at the top of a page, e.g. Experience / Education / Leadership / Awards */
 .jump { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; font-size: 14px; }
