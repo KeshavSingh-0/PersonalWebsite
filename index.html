@@ -22,8 +22,8 @@
   /* Poses follow the label positions around the arm (clockwise from top-left). */
   svg:has(.l-about:hover) .arm,svg:has(.l-about:focus) .arm,.p-about .arm{--s:7.3deg;--e:-49.5deg}
   svg:has(.l-experience:hover) .arm,svg:has(.l-experience:focus) .arm,.p-experience .arm{--s:-7.3deg;--e:49.5deg}
-  svg:has(.l-research:hover) .arm,svg:has(.l-research:focus) .arm,.p-research .arm{--s:22.7deg;--e:49.5deg}
-  svg:has(.l-projects:hover) .arm,svg:has(.l-projects:focus) .arm,.p-projects .arm{--s:52.7deg;--e:49.5deg}
+  svg:has(.l-projects:hover) .arm,svg:has(.l-projects:focus) .arm,.p-projects .arm{--s:22.7deg;--e:49.5deg}
+  svg:has(.l-research:hover) .arm,svg:has(.l-research:focus) .arm,.p-research .arm{--s:52.7deg;--e:49.5deg}
   svg:has(.l-photos:hover) .arm,svg:has(.l-photos:focus) .arm,.p-photos .arm{--s:-52.7deg;--e:-49.5deg}
   svg:has(.l-resume:hover) .arm,svg:has(.l-resume:focus) .arm,.p-resume .arm{--s:-22.7deg;--e:-49.5deg}
   .grab .arm{--g:4deg}
@@ -31,6 +31,12 @@
   @media (prefers-reduced-motion:no-preference){
     svg.tracking .rot{transition-duration:.18s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
   }
+  header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:40px}
+  header.top .home{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#1a1a1a;text-decoration:none}
+  header.top .home svg{width:32px;height:32px;margin:0;display:block}
+  header.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+  header.top nav a{color:#555;text-decoration:none}
+  header.top nav a:hover{color:#b5401f}
   ul.nav{display:none;list-style:none;padding:0;margin:8px 0 16px;font-size:19px;line-height:2.1}
   ul.nav a{color:inherit}
   @media (max-width:560px){svg a{display:none} ul.nav{display:block}}
@@ -41,13 +47,24 @@
 </head>
 <body>
 <main>
+  <header class="top">
+    <a class="home" href="index.html"><svg viewBox="0 0 40 40"><path class="ink" d="M8 36h24M12 36v-4h16v4M20 32L14 18L28 9M28 9l4-2M28 9l3 3"/><circle cx="20" cy="32" r="2.5" class="ink"/><circle cx="14" cy="18" r="2.2" class="ink"/></svg>Keshav Singh</a>
+    <nav>
+      <a href="pages/about.html">about</a>
+      <a href="pages/experience.html">experience</a>
+      <a href="pages/projects.html">projects</a>
+      <a href="pages/research.html">research</a>
+      <a href="pages/photos.html">photos</a>
+      <a href="resume.pdf">resume</a>
+    </nav>
+  </header>
   <h1>Keshav Singh</h1>
   <p class="lede">I build robots and the software that runs them.</p>
   <svg viewBox="0 70 600 350" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
     <a href="pages/about.html" class="l-about" data-p="about"><text x="241" y="146" text-anchor="middle">about</text></a>
     <a href="pages/experience.html" class="l-experience" data-p="experience"><text x="359" y="146" text-anchor="middle">experience</text></a>
-    <a href="pages/research.html" class="l-research" data-p="research"><text x="461" y="205" text-anchor="start">research</text></a>
-    <a href="pages/projects.html" class="l-projects" data-p="projects"><text x="520" y="307" text-anchor="start">projects</text></a>
+    <a href="pages/projects.html" class="l-projects" data-p="projects"><text x="461" y="205" text-anchor="start">projects</text></a>
+    <a href="pages/research.html" class="l-research" data-p="research"><text x="506" y="307" text-anchor="start">research</text></a>
     <a href="pages/photos.html" class="l-photos" data-p="photos"><text x="80" y="307" text-anchor="end">photos</text></a>
     <a href="resume.pdf" class="l-resume" data-p="resume"><text x="139" y="205" text-anchor="end">resume</text></a>
     <path class="ink" d="M240 398h120M252 398v-14h96v14M262 384v-12h76v12"/>
@@ -73,16 +90,17 @@
   <ul class="nav">
     <li><a href="pages/about.html" data-p="about">about</a></li>
     <li><a href="pages/experience.html" data-p="experience">experience</a></li>
-    <li><a href="pages/research.html" data-p="research">research</a></li>
     <li><a href="pages/projects.html" data-p="projects">projects</a></li>
+    <li><a href="pages/research.html" data-p="research">research</a></li>
     <li><a href="pages/photos.html" data-p="photos">photos</a></li>
     <li><a href="resume.pdf" data-p="resume">resume</a></li>
   </ul>
   <footer><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#115;&#54;&#50;&#56;&#53;&#50;&#64;&#109;&#121;&#46;&#117;&#116;&#101;&#120;&#97;&#115;&#46;&#101;&#100;&#117;">contact</a> · <a href="https://github.com/KeshavSingh-0">github</a> · <a href="https://www.linkedin.com/in/keshav-us-singh">linkedin</a></footer>
 </main>
+<script src="js/plane.js"></script>
 <script>
 (function () {
-  var svg = document.querySelector('svg');
+  var svg = document.querySelector('svg[role="img"]');   // the arm, not the logo in the header
   var arm = svg.querySelector('.arm');
 
   // Pose from the URL hash, e.g. index.html#projects or index.html#grab-about.

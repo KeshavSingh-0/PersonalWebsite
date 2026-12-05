@@ -15,8 +15,8 @@
   var NAV = [
     ['about', 'about.html'],
     ['experience', 'experience.html'],
-    ['research', 'research.html'],
     ['projects', 'projects.html'],
+    ['research', 'research.html'],
     ['photos', 'photos.html'],
     ['resume', ROOT + 'resume.pdf']
   ];
@@ -28,13 +28,16 @@
   }
   function sampleClass(todo) { return todo ? ' class="sample"' : ''; }
 
-  // One photo, from { src, caption, alt } or a grey placeholder when there's no src yet.
+  // One photo. With a description, hovering greys the photo out and shows the description.
+  // Without a src, it's a grey placeholder box.
   function figure(p) {
     var media = p.src
       ? '<img src="' + esc(ROOT + p.src) + '" alt="' + esc(p.alt || p.caption || '') + '" loading="lazy">'
       : '<span class="ph" style="height:' + (p.height || 160) + 'px"></span>';
+    var shade = p.description ? '<span class="shot__text">' + esc(p.description) + '</span>' : '';
     var cap = p.caption ? '<figcaption' + sampleClass(p.todo) + '>' + esc(p.caption) + '</figcaption>' : '';
-    return '<figure>' + media + cap + '</figure>';
+    var focus = p.description ? ' tabindex="0"' : '';
+    return '<figure class="shot"' + focus + '><span class="shot__frame">' + media + shade + '</span>' + cap + '</figure>';
   }
 
   // A row of photos inside a container with the given class.
@@ -43,14 +46,19 @@
     return '<div class="' + wrapClass + '">' + list.map(figure).join('') + '</div>';
   }
 
-  // Timeline used on the experience page: { when, title, detail, todo, photos }.
+  // Link from an entry to its album on the photos page.
+  function albumLink(id) {
+    return id ? '<a class="more" href="photos.html#' + esc(id) + '">photos →</a>' : '';
+  }
+
+  // Timeline: { when, title, detail, todo, album }.
   function timeline(items) {
     return '<ul class="tl">' + items.map(function (it) {
       return '<li>' +
         '<div class="when">' + esc(it.when) + '</div>' +
         '<b>' + esc(it.title) + '</b>' +
         (it.detail ? '<div class="detail' + (it.todo ? ' sample' : '') + '">' + it.detail + '</div>' : '') +
-        photoRow(it.photos, 'thumbs') +
+        albumLink(it.album) +
         '</li>';
     }).join('') + '</ul>';
   }
@@ -162,9 +170,13 @@
     },
 
     photos: function () {
+      var albums = S.gallery.map(function (al) {
+        return '<section class="album" id="' + esc(al.id) + '"><h2>' + esc(al.title) + '</h2>' +
+          photoRow(al.photos, 'grid') + '</section>';
+      }).join('');
       return '<h1>photos &amp; video</h1>' +
         '<div class="tabs"><a href="photos.html" aria-current="page">photos</a><a href="#">video</a></div>' +
-        photoRow(S.gallery, 'grid');
+        albums;
     }
   };
 
