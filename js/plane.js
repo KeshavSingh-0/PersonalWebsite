@@ -2,35 +2,43 @@
    plane.js: a paper plane as the scroll bar.
    A dotted track winds down the right edge. The track fills in behind the plane
    as you scroll. Drag the plane, or click the track, to scroll. Wheel, touch and
-   keyboard scrolling still work. Desktop only: phones keep the native scrollbar.
+   keyboard scrolling still work.
+   The track only appears when there is free space to its right, so it never sits
+   on top of text. On narrow screens, and on pages that don't scroll, the native
+   scrollbar stays. In a narrow gutter the track shrinks to fit.
    Self-contained: it adds its own styles, so pages don't need extra CSS.
    ===================================================================== */
 (function () {
-  var NARROW = window.matchMedia('(max-width: 699px)');
   if (!window.SVGPathElement) return;
 
-  var TRACK_W = 64;      // px, width of the track column on the right
-  var CENTER = TRACK_W / 2;
-  var SWING = 13;        // px the track swings left and right
-  var TURNS = 4;         // number of S-curves from top to bottom
-  var SAMPLES = 400;     // resolution used to find the nearest point under the pointer
+  var MAX_W = 64;          // px, widest the track gets
+  var MIN_GUTTER = 40;     // px of free space needed on the right before the track shows
+  var CONTENT_MAX = 640;   // must match main's max-width in css/site.css
+  var PAD = 20;            // must match main's side padding in css/site.css
+  var GAP = 8;             // breathing room between the text and the track
+  var CENTER = MAX_W / 2;
+  var SWING = 13;          // px the track swings left and right
+  var TURNS = 4;           // number of S-curves from top to bottom
+  var SAMPLES = 400;       // resolution used to find the nearest point under the pointer
 
   var style = document.createElement('style');
   style.textContent =
     'html.plane-on{scrollbar-width:none}' +
     'html.plane-on::-webkit-scrollbar{display:none}' +
-    '#plane-track{position:fixed;top:0;right:0;width:' + TRACK_W + 'px;height:100vh;z-index:40;pointer-events:none}' +
+    '#plane-track{position:fixed;top:0;right:0;height:100vh;z-index:40;pointer-events:none}' +
     '#plane-track svg{display:block;width:100%;height:100%;overflow:visible}' +
     '#plane-track .track{fill:none;stroke:#8a93a6;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0.1 9;opacity:.8}' +
     '#plane-track .done{fill:none;stroke:#b5401f;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0.1 9}' +
-    '#plane-track .hit{fill:none;stroke:transparent;stroke-width:30;pointer-events:stroke;cursor:pointer}' +
-    '#plane-track .plane{pointer-events:auto;cursor:grab}' +
-    '#plane-track .plane.dragging{cursor:grabbing}';
+    '#plane-track .hit{fill:none;stroke:transparent;stroke-width:30;pointer-events:stroke;cursor:pointer;touch-action:none}' +
+    '#plane-track .plane{pointer-events:auto;cursor:grab;touch-action:none}' +
+    '#plane-track .plane.dragging{cursor:grabbing}' +
+    '@media print{#plane-track{display:none !important}}';
   document.head.appendChild(style);
 
   var root = document.createElement('div');
   root.id = 'plane-track';
   root.setAttribute('aria-hidden', 'true');
+  root.style.display = 'none';
   root.innerHTML =
     '<svg xmlns="http://www.w3.org/2000/svg">' +
       '<defs><mask id="plane-mask" x="-200%" y="-5%" width="500%" height="110%">' +
@@ -57,6 +65,7 @@
   var len = 0, samples = [];
 
   // Build the winding path for the current window height, and sample it for dragging.
+  // The viewBox is always MAX_W wide; CSS sizes the track, and the whole drawing scales with it.
   function buildPath() {
     var H = window.innerHeight;
     var top = 16, bottom = H - 16;
@@ -69,7 +78,7 @@
     }
     var d = pts.join(' ');
     paths.forEach(function (p) { p.setAttribute('d', d); });
-    svg.setAttribute('viewBox', '0 0 ' + TRACK_W + ' ' + H);
+    svg.setAttribute('viewBox', '0 0 ' + MAX_W + ' ' + H);
     len = track.getTotalLength();
     samples = [];
     for (var j = 0; j <= SAMPLES; j++) samples.push(track.getPointAtLength(len * j / SAMPLES));
@@ -91,7 +100,7 @@
     var wobble = Math.sin(s / 16) * 7;
     plane.setAttribute('transform',
       'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + (heading + wobble).toFixed(1) + ')');
-    maskLine.setAttribute('stroke-dasharray', (s).toFixed(1) + ' ' + len.toFixed(1));
+    maskLine.setAttribute('stroke-dasharray', s.toFixed(1) + ' ' + len.toFixed(1));
   }
 
   var frame = 0;
@@ -101,21 +110,24 @@
 
   // Scroll to progress p without the page's smooth-scroll easing, so dragging feels direct.
   function scrollTo(p) {
-    var root = document.documentElement;
-    var max = root.scrollHeight - window.innerHeight;
-    var prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
+    var el = document.documentElement;
+    var max = el.scrollHeight - window.innerHeight;
+    var prev = el.style.scrollBehavior;
+    el.style.scrollBehavior = 'auto';
     window.scrollTo(0, p * max);
-    root.style.scrollBehavior = prev;
+    el.style.scrollBehavior = prev;
   }
 
   // The sample on the track nearest the pointer gives the scroll position.
   function progressFromPointer(clientX, clientY) {
-    var r = svg.getBoundingClientRect();
-    var x = clientX - r.left, y = clientY - r.top;
+    var m = svg.getScreenCTM();
+    if (!m) return 0;
+    var pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    var q = pt.matrixTransform(m.inverse());
     var best = 0, bestD = Infinity;
     for (var i = 0; i < samples.length; i++) {
-      var dx = samples[i].x - x, dy = samples[i].y - y;
+      var dx = samples[i].x - q.x, dy = samples[i].y - q.y;
       var d = dx * dx + dy * dy;
       if (d < bestD) { bestD = d; best = i; }
     }
@@ -129,6 +141,7 @@
     plane.classList.remove('dragging');
     window.removeEventListener('pointermove', drag);
     window.removeEventListener('pointerup', release);
+    window.removeEventListener('pointercancel', release);
   }
   function grab(e) {
     e.preventDefault();
@@ -137,25 +150,32 @@
     drag(e);
     window.addEventListener('pointermove', drag);
     window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
   }
   plane.addEventListener('pointerdown', grab);
   hit.addEventListener('pointerdown', grab);
 
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', function () {
-    if (NARROW.matches) return;
+  // Decide whether the track fits, and size it. This uses the window width alone, not the
+  // real scrollbar, so showing or hiding the native scrollbar can't flip the result.
+  function layout() {
+    var fullW = window.innerWidth;
+    var content = Math.min(CONTENT_MAX, fullW - 2 * PAD);
+    var gutter = (fullW - content) / 2 - GAP;          // free space to the right of the text
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var show = max > 4 && gutter >= MIN_GUTTER;
+
+    root.style.display = show ? '' : 'none';
+    document.documentElement.classList.toggle('plane-on', show);
+    if (!show) return;
+
+    root.style.width = Math.min(MAX_W, Math.floor(gutter)) + 'px';
     buildPath();
     place(progress());
-  });
-
-  // On phones, hide the plane and give back the native scrollbar.
-  function applyWidth() {
-    root.style.display = NARROW.matches ? 'none' : '';
-    document.documentElement.classList.toggle('plane-on', !NARROW.matches);
   }
-  if (NARROW.addEventListener) NARROW.addEventListener('change', applyWidth);
-  applyWidth();
 
-  buildPath();
-  place(progress());
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout();
 })();

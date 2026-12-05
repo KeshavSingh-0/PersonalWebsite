@@ -2,169 +2,162 @@
    content.js: everything on the site that you edit lives here.
 
    PHOTOS
-     All photos live in the gallery, grouped into albums. Each album has an id.
-     Add a photo to an album:
-       { src: 'assets/your/photo.jpg', caption: 'shown under the photo', alt: 'for screen readers',
-         description: 'shown when someone hovers over the photo' }
-     Add a new album: copy one { id, title, photos } block in `gallery`.
-     Link an entry to its album with  album: 'the-album-id'  (adds a "photos →" link).
+     The photos page is a collage. Add a photo by adding one line to `collage`:
+       { src: 'assets/your/photo.jpg', caption: 'Shown underneath', alt: 'For screen readers',
+         link: '/experiences/#some-entry' }
+     Clicking a photo takes people to the entry it belongs to. The link uses that
+     entry's id (for example /experiences/#bedrock or /projects/#tempo).
 
    ENTRIES
      Copy an existing { ... } block, change the text, and keep the commas.
+     Every timeline entry, award and project has an id. Use it in photo links.
 
    NOTES
-     - src paths are relative to the site root (assets/..., never ../).
-     - Text fields accept simple HTML: <b>, <i>, <a href="...">.
+     - src paths start at the site root: 'assets/...' (no '../', no leading '/').
+     - Text fields accept simple HTML: <b>, <i>, <u>, <a href="...">.
      - todo: true marks placeholder text. It shows in grey italics; remove it once
        the real text is in.
      - Timelines and project lists are newest first.
+     - Phone: set `phone` below (e.g. '(512) 555-0123'). Until then the footer shows
+       a grey "phone number" placeholder.
    ===================================================================== */
 window.SITE = {
   name: 'Keshav Singh',
-  email: 'ks62852@my.utexas.edu',
+  email: 'keshav.us.singh@gmail.com',
+  phone: '',
   github: 'https://github.com/KeshavSingh-0',
   linkedin: 'https://www.linkedin.com/in/keshav-us-singh',
 
-  /* ---------- About ---------- */
-  about: {
-    intro: "I grew up as a curious kid who found a lot of fun trying to get numbers to tell a nice story. Old habits die hard, and now I'm doing that with code and data. I like to build things that are just complicated enough to be interesting, but not so complicated that they need a manual to use. I also like to write about the things I learn, which is how this page came to be.",
-    // Spots for photos of you. Replace each with { src, caption, alt, description }.
+  /* ---------- Interests (the about page) ---------- */
+  interests: {
+    intro: "I grew up as a curious kid who found a lot of fun trying to get numbers to tell a nice story. Old habits die hard, and now I'm doing that with code and data. I like to build things that are just complicated enough to be interesting, but not so complicated that they need a manual to use. I also like to write about the things I learn, which is how this site came to be.",
+    // Spots for photos of you. Replace each with { src, caption, alt, link }.
     photos: [
-      { height: 200, caption: 'photo of me', todo: true, description: 'add a photo of you here' },
-      { height: 200, caption: 'photo of me', todo: true, description: 'add a photo of you here' },
-      { height: 200, caption: 'photo of me', todo: true, description: 'add a photo of you here' },
+      { height: 200, caption: 'Photo of me', todo: true },
+      { height: 200, caption: 'Photo of me', todo: true },
+      { height: 200, caption: 'Photo of me', todo: true },
     ],
     outside: [
-      { text: 'long road trips across the country' },
-      { text: "film photography, a habit I can't quite justify financially", link: 'photos.html' },
-      { text: 'sourdough, an ongoing and mostly losing battle' },
-      { text: 'trivia, which my roommates have asked me to stop talking about' },
+      { text: 'Long road trips across the country' },
+      { text: "Film photography, a habit I can't quite justify financially", link: '/photos/' },
+      { text: 'Sourdough, an ongoing and mostly losing battle' },
+      { text: 'Trivia, which my roommates have asked me to stop talking about' },
     ],
-    currently: { text: 'building: … · reading: … · fixing: …', todo: true },
+    currently: { text: 'Building: … · Reading: … · Fixing: …', todo: true },
   },
 
-  /* ---------- Experience page: work timeline ---------- */
+  /* ---------- Experiences page: work ---------- */
   experience: [
     {
-      when: 'dec 2026 – now',
-      title: 'research appointment, single-cell CNV project',
+      id: 'research-appointment',
+      when: 'Dec 2026 – Now',
+      title: 'Research Appointment, Single-Cell CNV Project',
       detail: "Dr. Zheng Xia's lab · two-month paid appointment",
     },
     {
-      when: 'aug 2025 – apr 2026',
-      title: 'data science intern, Bedrock Data Solutions',
-      detail: 'two or three lines on what you did',
+      id: 'bedrock',
+      when: 'Aug 2025 – Apr 2026',
+      title: 'Data Science Intern, Bedrock Data Solutions',
+      detail: 'Two or three lines on what you did.',
       todo: true,
-      album: 'bedrock',
     },
     {
-      when: 'summer 2025',
-      title: 'AI/ML intern, American Tenet',
-      detail: 'two or three lines on what you did',
+      id: 'american-tenet',
+      when: 'Summer 2025',
+      title: 'AI/ML Intern, American Tenet',
+      detail: 'Two or three lines on what you did.',
       todo: true,
-      album: 'american-tenet',
     },
     {
-      when: 'oct 2024 – may 2025',
-      title: 'math and computer science tutor, Hill Country College Prep',
-      detail: 'two or three lines on what you did',
+      id: 'tutoring',
+      when: 'Oct 2024 – May 2025',
+      title: 'Math and Computer Science Tutor, Hill Country College Prep',
+      detail: 'Two or three lines on what you did.',
       todo: true,
-      album: 'tutoring',
     },
   ],
 
-  /* ---------- Education ----------
-     Shown two ways: as coloured boxes beside the experience list (clicking one jumps
-     to the Education section), and in full in that section.
-     theme:   'ut' = UT burnt orange and white, 'hc' = Hill Country blue
-     current: true adds an "in progress" tag */
+  /* ---------- Experiences page: education ---------- */
   education: [
     {
-      theme: 'ut',
-      current: true,
-      school: 'UT Austin',
-      when: 'aug 2026 – may 2030 (expected)',
+      id: 'ut-austin',
+      when: 'Aug 2026 – May 2030 (expected)',
       title: 'The University of Texas at Austin',
-      detail: 'B.S. Computer Science, minor in robotics. Robotics Honors program, focused on machine learning and data visualization.',
-      album: 'ut-austin',
+      detail: 'B.S. Computer Science, minor in Robotics. Robotics Honors program, focused on machine learning and data visualization.',
     },
     {
-      theme: 'hc',
-      school: 'Hill Country Prep',
-      when: 'aug 2022 – may 2026',
+      id: 'hill-country',
+      when: 'Aug 2022 – May 2026',
       title: 'Hill Country College Preparatory High School',
       detail: 'Valedictorian. 4.0 GPA, ranked 1st of 41. Robotics and data-science projects, competitions, and clubs.',
-      album: 'hill-country',
     },
   ],
 
-  /* ---------- Leadership and awards (on the experience page) ---------- */
+  /* ---------- Experiences page: leadership ---------- */
   leadership: [
     {
-      when: 'aug 2022 – may 2026',
-      title: 'president, DADS Robotics (#3 & #10518)',
+      id: 'dads-robotics',
+      when: 'Aug 2022 – May 2026',
+      title: 'President, DADS Robotics (#3 & #10518)',
       detail: 'Grew the team from 7 to nearly 100 members. Led robot design and match strategy, contributing to BEST State 2nd place and qualification for the FRC World Championship.',
-      album: 'dads-robotics',
     },
     {
-      when: '2023 – present',
-      title: 'president, Math Honor Society',
+      id: 'math-honor-society',
+      when: '2023 – Present',
+      title: 'President, Math Honor Society',
       detail: 'Coordinated local and regional math competition prep and peer tutoring. Secured funding and ran outreach with partner groups.',
-      album: 'math-honor-society',
     },
     {
-      when: '2023 – present',
-      title: 'vice-president, Rocketry Club',
+      id: 'rocketry',
+      when: '2023 – Present',
+      title: 'Vice President, Rocketry Club',
       detail: 'Co-founded the rocketry team and led sensor systems, control code, and flight-data pipelines. Guided the team to about 120th nationally while setting up engineering and safety procedures.',
-      album: 'rocketry',
     },
     {
-      when: '2023 – present',
-      title: 'vice-president, National Honor Society',
+      id: 'nhs',
+      when: '2023 – Present',
+      title: 'Vice President, National Honor Society',
       detail: 'Led community outreach and helped establish the Math and Presentation Centers after district funding cuts.',
-      album: 'nhs',
     },
   ],
 
+  /* ---------- Experiences page: awards ---------- */
   awards: [
-    { when: '2026', title: 'champion, Congressional App Challenge', album: 'awards' },
-    { when: '2025', title: 'champion, Congressional App Challenge', album: 'awards' },
-    { when: '2024', title: 'world championship qualifier, FIRST Robotics', album: 'awards' },
+    { id: 'cac-2026', when: '2026', title: 'Champion, Congressional App Challenge' },
+    { id: 'cac-2025', when: '2025', title: 'Champion, Congressional App Challenge' },
+    { id: 'frc-2024', when: '2024', title: 'World Championship Qualifier, FIRST Robotics' },
   ],
 
   /* ---------- Research page ---------- */
   research: {
-    meta: "what I'm working on in the lab.",
-    body: "a few sentences on the question, the data, and what you've found so far. the single-cell CNV project with Dr. Zheng Xia's lab goes here.",
+    meta: "What I'm working on in the lab.",
+    body: "A few sentences on the question, the data, and what you've found so far. The single-cell CNV project with Dr. Zheng Xia's lab goes here.",
     todo: true,
     photos: [],
   },
 
-  /* ---------- Projects ----------
-     Each project gets its own detail section on project.html#<slug>.
-     sections: [{ heading, body }] or [{ heading, video: 'assets/...mp4 or poster.jpg' }]
-     photos:   the first photo is shown large, the rest as thumbnails.
+  /* ---------- Projects page ----------
+     Each project is a section on the projects page, reached at /projects/#<slug>.
+     sections: [{ heading, body, todo }] or [{ heading, video: 'assets/...mp4 or poster.jpg' }]
+     photos:   shown under the summary.
      links:    [{ label, href }]  (add your repo or demo here) */
   projects: [
     {
       slug: 'desktop-robot-arm',
-      name: 'desktop robot arm',
+      name: 'Desktop Robot Arm',
       when: '2026',
-      tools: '<span class="sample">role · tools used</span>',
-      summary: '<span class="sample">wiring, control code, and calibration</span>',
+      tools: '<span class="sample">Role · tools used</span>',
+      summary: '<span class="sample">Wiring, control code, and calibration</span>',
       photos: [
-        {
-          src: 'assets/projects/desktop-robot-arm/fig1.jpg',
-          caption: 'fig. 1 · the arm with its controller',
-          alt: 'Robot arm on a desk with a controller',
-          description: 'the desktop robot arm: wiring, control code, calibration',
-        },
+        // Grey box until the photo exists. To use a real photo, add src: 'assets/...'.
+        { height: 240, caption: 'Fig. 1 · The arm with its controller' },
       ],
       sections: [
-        { heading: 'the problem', body: 'two or three sentences on what you set out to do and why.', todo: true },
-        { heading: 'what I built', body: 'what you did yourself: wiring, control code, calibration. links to code go inline, like <u>this</u>.', todo: true },
-        { heading: 'demo', video: 'assets/projects/desktop-robot-arm/fig1.jpg', caption: 'fig. 2 · demo clip. only a still image loads until you tap play.' },
-        { heading: 'what I learned', body: 'one honest paragraph, including what went wrong.', todo: true },
+        { heading: 'The Problem', body: 'Two or three sentences on what you set out to do and why.', todo: true },
+        { heading: 'What I Built', body: 'What you did yourself: wiring, control code, calibration. Links to code go inline, like <u>this</u>.', todo: true },
+        // Replace with { heading: 'Demo', video: 'assets/.../poster.jpg', caption: '...' } once the clip exists.
+        { heading: 'Demo', body: 'Demo clip goes here. Add a video or a poster image, and it becomes a play button.', todo: true },
+        { heading: 'What I Learned', body: 'One honest paragraph, including what went wrong.', todo: true },
       ],
       links: [],
     },
@@ -226,88 +219,22 @@ window.SITE = {
     },
   ],
 
-  /* ---------- Photos page: albums ----------
-     Each album becomes a section on the photos page, and entries link to it by id.
-     Hover a photo to grey it out and read its description. */
-  gallery: [
-    {
-      id: 'robotics',
-      title: 'robotics',
-      photos: [
-        { src: 'assets/projects/desktop-robot-arm/fig1.jpg', caption: 'robot arm, 2026', alt: 'Robot arm', description: 'the desktop robot arm: wiring, control code, calibration' },
-      ],
-    },
-    {
-      id: 'ut-austin',
-      title: 'UT Austin',
-      photos: [
-        { src: 'assets/about/education/UTtower.jpeg', caption: 'UT Austin tower', alt: 'The UT Austin tower', description: 'B.S. Computer Science, minor in robotics, Robotics Honors' },
-      ],
-    },
-    {
-      id: 'hill-country',
-      title: 'Hill Country Prep',
-      photos: [
-        { src: 'assets/about/education/hill-country.jpg', caption: 'Hill Country College Prep', alt: 'Hill Country College Prep', description: 'valedictorian, 4.0 GPA, ranked 1st of 41' },
-      ],
-    },
-    {
-      id: 'bedrock',
-      title: 'Bedrock Data Solutions',
-      photos: [
-        { src: 'assets/about/experience/bedrock.jpeg', caption: 'Bedrock Data Solutions', alt: 'Bedrock Data Solutions', description: 'data science intern, Aug 2025 – Apr 2026' },
-      ],
-    },
-    {
-      id: 'american-tenet',
-      title: 'American Tenet',
-      photos: [
-        { src: 'assets/about/experience/american-tenet.jpg', caption: 'American Tenet', alt: 'American Tenet', description: 'AI/ML intern, summer 2025' },
-      ],
-    },
-    {
-      id: 'tutoring',
-      title: 'tutoring',
-      photos: [
-        { src: 'assets/about/experience/tutor.jpeg', caption: 'tutoring at Hill Country Prep', alt: 'Tutoring at Hill Country College Prep', description: 'math and computer science tutor, Oct 2024 – May 2025' },
-      ],
-    },
-    {
-      id: 'dads-robotics',
-      title: 'DADS Robotics',
-      photos: [
-        { src: 'assets/about/leadership/dads.jpeg', caption: 'DADS Robotics', alt: 'DADS Robotics team', description: 'president: grew the team from 7 to nearly 100 members' },
-      ],
-    },
-    {
-      id: 'math-honor-society',
-      title: 'Math Honor Society',
-      photos: [
-        { src: 'assets/about/leadership/mualphatheta.jpg', caption: 'Math Honor Society', alt: 'Math Honor Society', description: 'president: competition prep and peer tutoring' },
-      ],
-    },
-    {
-      id: 'rocketry',
-      title: 'Rocketry Club',
-      photos: [
-        { src: 'assets/about/leadership/rockets.jpg', caption: 'Rocketry Club', alt: 'Rocketry Club', description: 'vice-president: sensors, control code, flight data' },
-      ],
-    },
-    {
-      id: 'nhs',
-      title: 'National Honor Society',
-      photos: [
-        { src: 'assets/about/leadership/nhs.jpg', caption: 'National Honor Society', alt: 'National Honor Society', description: 'vice-president: outreach and the Math and Presentation Centers' },
-      ],
-    },
-    {
-      id: 'awards',
-      title: 'awards',
-      photos: [
-        { src: 'assets/about/awards/cac26.jpg', caption: 'Congressional App Challenge 2026', alt: 'Congressional App Challenge 2026', description: 'champion, 2026' },
-        { src: 'assets/about/awards/cac25.jpg', caption: 'Congressional App Challenge 2025', alt: 'Congressional App Challenge 2025', description: 'champion, 2025' },
-        { src: 'assets/about/awards/frcworlds.jpg', caption: 'FIRST Robotics World Championship', alt: 'FIRST Robotics World Championship', description: 'world championship qualifier, 2024' },
-      ],
-    },
+  /* ---------- Photos page: the collage ----------
+     Each photo shows under its caption and links to the entry it belongs to. */
+  collage: [
+    // Grey box until the photo exists. To use a real photo, add { src: 'assets/...', alt: '...' }.
+    { height: 240, caption: 'Desktop Robot Arm, 2026', link: '/projects/#desktop-robot-arm' },
+    { src: 'assets/about/education/UTtower.jpeg', caption: 'The University of Texas at Austin', alt: 'The UT Austin tower', link: '/experiences/#ut-austin' },
+    { src: 'assets/about/education/hill-country.jpg', caption: 'Hill Country College Prep', alt: 'Hill Country College Prep', link: '/experiences/#hill-country' },
+    { src: 'assets/about/experience/bedrock.jpeg', caption: 'Bedrock Data Solutions', alt: 'Bedrock Data Solutions', link: '/experiences/#bedrock' },
+    { src: 'assets/about/experience/american-tenet.jpg', caption: 'American Tenet', alt: 'American Tenet', link: '/experiences/#american-tenet' },
+    { src: 'assets/about/experience/tutor.jpeg', caption: 'Tutoring at Hill Country College Prep', alt: 'Tutoring at Hill Country College Prep', link: '/experiences/#tutoring' },
+    { src: 'assets/about/leadership/dads.jpeg', caption: 'DADS Robotics', alt: 'DADS Robotics team', link: '/experiences/#dads-robotics' },
+    { src: 'assets/about/leadership/mualphatheta.jpg', caption: 'Math Honor Society', alt: 'Math Honor Society', link: '/experiences/#math-honor-society' },
+    { src: 'assets/about/leadership/rockets.jpg', caption: 'Rocketry Club', alt: 'Rocketry Club', link: '/experiences/#rocketry' },
+    { src: 'assets/about/leadership/nhs.jpg', caption: 'National Honor Society', alt: 'National Honor Society', link: '/experiences/#nhs' },
+    { src: 'assets/about/awards/cac26.jpg', caption: 'Congressional App Challenge 2026', alt: 'Congressional App Challenge 2026', link: '/experiences/#cac-2026' },
+    { src: 'assets/about/awards/cac25.jpg', caption: 'Congressional App Challenge 2025', alt: 'Congressional App Challenge 2025', link: '/experiences/#cac-2025' },
+    { src: 'assets/about/awards/frcworlds.jpg', caption: 'FIRST Robotics World Championship', alt: 'FIRST Robotics World Championship', link: '/experiences/#frc-2024' },
   ],
 };

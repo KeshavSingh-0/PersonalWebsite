@@ -4,106 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keshav Singh</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
 <style>
-  body{margin:0;background:#fbfaf7;color:#1a1a1a;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:640px;margin:0 auto;padding:48px 20px 24px}
-  h1{font-size:28px;font-weight:600;margin:0}
-  p.lede{margin:4px 0 0;color:#555}
-  svg{display:block;width:100%;height:auto;margin-top:16px}
-  .ink{fill:none;stroke:#1a1a1a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .j{fill:#fbfaf7;stroke:#1a1a1a;stroke-width:2.2}
-  .rot{transition:transform .6s cubic-bezier(.5,0,.2,1)}
-  .arm{--s:-20deg;--e:70deg;--g:22deg}
-  .sh{transform:rotate(var(--s))} .el{transform:rotate(var(--e))}
-  .jl{transform:rotate(calc(var(--g)*-1))} .jr{transform:rotate(var(--g))}
-  svg a text{font-size:20px;fill:#1a1a1a;text-decoration:underline;text-underline-offset:4px}
-  svg a:hover text,svg a:focus text{fill:#b5401f}
-  /* Poses follow the label positions around the arm (clockwise from top-left). */
-  svg:has(.l-about:hover) .arm,svg:has(.l-about:focus) .arm,.p-about .arm{--s:7.3deg;--e:-49.5deg}
-  svg:has(.l-experience:hover) .arm,svg:has(.l-experience:focus) .arm,.p-experience .arm{--s:-7.3deg;--e:49.5deg}
-  svg:has(.l-projects:hover) .arm,svg:has(.l-projects:focus) .arm,.p-projects .arm{--s:22.7deg;--e:49.5deg}
-  svg:has(.l-research:hover) .arm,svg:has(.l-research:focus) .arm,.p-research .arm{--s:52.7deg;--e:49.5deg}
-  svg:has(.l-photos:hover) .arm,svg:has(.l-photos:focus) .arm,.p-photos .arm{--s:-52.7deg;--e:-49.5deg}
-  svg:has(.l-resume:hover) .arm,svg:has(.l-resume:focus) .arm,.p-resume .arm{--s:-22.7deg;--e:-49.5deg}
-  .grab .arm{--g:4deg}
+  /* Home page only. The shared look is in css/site.css. */
+  .lede { margin: 4px 0 0; color: #555; }
+  .intro { min-height: 80vh; padding-top: 40px; }
+  .pitch { font-size: 19px; line-height: 1.5; max-width: 34em; min-height: 6.5em; margin: 20px 0 0; }
+
+  .stage svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .stage svg a text { font-size: 20px; fill: #1a1a1a; text-decoration: underline; text-underline-offset: 4px; }
+  .stage svg a:hover text, .stage svg a:focus text { fill: #b5401f; }
+  .rot { transition: transform .6s cubic-bezier(.5,0,.2,1); }
+  .arm { --s: -20deg; --e: 70deg; --g: 22deg; }
+  .sh { transform: rotate(var(--s)); }  .el { transform: rotate(var(--e)); }
+  .jl { transform: rotate(calc(var(--g) * -1)); }  .jr { transform: rotate(var(--g)); }
+  .grab .arm { --g: 4deg; }
+
+  /* Poses follow the label positions around the arm, left to right across the top. */
+  svg:has(.l-interests:hover) .arm,   svg:has(.l-interests:focus) .arm,   .p-interests .arm   { --s: -52.7deg; --e: -49.5deg; }
+  svg:has(.l-experiences:hover) .arm, svg:has(.l-experiences:focus) .arm, .p-experiences .arm { --s: -22.7deg; --e: -49.5deg; }
+  svg:has(.l-projects:hover) .arm,    svg:has(.l-projects:focus) .arm,    .p-projects .arm    { --s: 7.3deg;   --e: -49.5deg; }
+  svg:has(.l-research:hover) .arm,    svg:has(.l-research:focus) .arm,    .p-research .arm    { --s: -7.3deg;  --e: 49.5deg; }
+  svg:has(.l-photos:hover) .arm,      svg:has(.l-photos:focus) .arm,      .p-photos .arm      { --s: 22.7deg;  --e: 49.5deg; }
+  svg:has(.l-resume:hover) .arm,      svg:has(.l-resume:focus) .arm,      .p-resume .arm      { --s: 52.7deg;  --e: 49.5deg; }
+
   /* While the pointer is tracked, the arm uses a short ease so it keeps up with the mouse. */
-  @media (prefers-reduced-motion:no-preference){
-    svg.tracking .rot{transition-duration:.18s;transition-timing-function:cubic-bezier(.2,.7,.3,1)}
+  @media (prefers-reduced-motion: no-preference) {
+    svg.tracking .rot { transition-duration: .18s; transition-timing-function: cubic-bezier(.2,.7,.3,1); }
   }
-  header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:40px}
-  header.top .home{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#1a1a1a;text-decoration:none}
-  header.top .home svg{width:32px;height:32px;margin:0;display:block}
-  header.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
-  header.top nav a{color:#555;text-decoration:none}
-  header.top nav a:hover{color:#b5401f}
-  ul.nav{display:none;list-style:none;padding:0;margin:8px 0 16px;font-size:19px;line-height:2.1}
-  ul.nav a{color:inherit}
-  @media (max-width:560px){svg a{display:none} ul.nav{display:block}}
-  footer{margin-top:8px;font-size:15px;color:#555}
-  footer a{color:inherit}
-  @media (prefers-reduced-motion:reduce){.rot{transition:none}}
+  @media (prefers-reduced-motion: reduce) { .rot { transition: none; } }
+
+  ul.nav { display: none; list-style: none; padding: 0; margin: 8px 0 16px; font-size: 19px; line-height: 2.1; }
+  ul.nav a { color: inherit; }
+  @media (max-width: 560px) { .stage svg a { display: none; } ul.nav { display: block; } }
 </style>
 </head>
 <body>
 <main>
-  <header class="top">
-    <a class="home" href="index.html"><svg viewBox="0 0 40 40"><path class="ink" d="M8 36h24M12 36v-4h16v4M20 32L14 18L28 9M28 9l4-2M28 9l3 3"/><circle cx="20" cy="32" r="2.5" class="ink"/><circle cx="14" cy="18" r="2.2" class="ink"/></svg>Keshav Singh</a>
-    <nav>
-      <a href="pages/about.html">about</a>
-      <a href="pages/experience.html">experience</a>
-      <a href="pages/projects.html">projects</a>
-      <a href="pages/research.html">research</a>
-      <a href="pages/photos.html">photos</a>
-      <a href="resume.pdf">resume</a>
-    </nav>
-  </header>
-  <h1>Keshav Singh</h1>
-  <p class="lede">I build robots and the software that runs them.</p>
-  <svg viewBox="0 70 600 350" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
-    <a href="pages/about.html" class="l-about" data-p="about"><text x="241" y="146" text-anchor="middle">about</text></a>
-    <a href="pages/experience.html" class="l-experience" data-p="experience"><text x="359" y="146" text-anchor="middle">experience</text></a>
-    <a href="pages/projects.html" class="l-projects" data-p="projects"><text x="461" y="205" text-anchor="start">projects</text></a>
-    <a href="pages/research.html" class="l-research" data-p="research"><text x="506" y="307" text-anchor="start">research</text></a>
-    <a href="pages/photos.html" class="l-photos" data-p="photos"><text x="80" y="307" text-anchor="end">photos</text></a>
-    <a href="resume.pdf" class="l-resume" data-p="resume"><text x="139" y="205" text-anchor="end">resume</text></a>
-    <path class="ink" d="M240 398h120M252 398v-14h96v14M262 384v-12h76v12"/>
-    <g class="arm" transform="translate(300 360)">
-      <g class="rot sh">
-        <rect class="ink" x="-9" y="-120" width="18" height="120" rx="9"/>
-        <circle class="j" r="11"/>
-        <g transform="translate(0 -120)">
-          <g class="rot el">
-            <rect class="ink" x="-7" y="-100" width="14" height="100" rx="7"/>
-            <circle class="j" r="9"/>
-            <g transform="translate(0 -100)">
-              <path class="ink" d="M-12 0h24"/>
-              <g class="rot jl" transform="translate(-9 0)"><path class="ink" d="M0 0l-4 -14l6 -12"/></g>
-              <g class="rot jr" transform="translate(9 0)"><path class="ink" d="M0 0l4 -14l-6 -12"/></g>
-              <circle class="j" r="5"/>
+  <div id="masthead"><!-- header is filled in by js/site.js --></div>
+
+  <section class="intro">
+    <h1>Keshav Singh</h1>
+    <p class="lede">I build robots and the software that runs them.</p>
+    <p class="pitch sample">Your elevator pitch goes here: two or three sentences on who you are, what you're building, and what you want to do next.</p>
+  </section>
+
+  <div class="stage">
+    <svg viewBox="0 70 600 350" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
+      <a href="/interests/" class="l-interests" data-p="interests"><text x="100" y="307" text-anchor="end">Interests</text></a>
+      <a href="/experiences/" class="l-experiences" data-p="experiences"><text x="139" y="205" text-anchor="end">Experiences</text></a>
+      <a href="/projects/" class="l-projects" data-p="projects"><text x="241" y="146" text-anchor="middle">Projects</text></a>
+      <a href="/research/" class="l-research" data-p="research"><text x="359" y="146" text-anchor="middle">Research</text></a>
+      <a href="/photos/" class="l-photos" data-p="photos"><text x="461" y="205" text-anchor="start">Photos</text></a>
+      <a href="/resume.pdf" class="l-resume" data-p="resume"><text x="520" y="307" text-anchor="start">Resume</text></a>
+      <path class="ink" d="M240 398h120M252 398v-14h96v14M262 384v-12h76v12"/>
+      <g class="arm" transform="translate(300 360)">
+        <g class="rot sh">
+          <rect class="ink" x="-9" y="-120" width="18" height="120" rx="9"/>
+          <circle class="j" r="11"/>
+          <g transform="translate(0 -120)">
+            <g class="rot el">
+              <rect class="ink" x="-7" y="-100" width="14" height="100" rx="7"/>
+              <circle class="j" r="9"/>
+              <g transform="translate(0 -100)">
+                <path class="ink" d="M-12 0h24"/>
+                <g class="rot jl" transform="translate(-9 0)"><path class="ink" d="M0 0l-4 -14l6 -12"/></g>
+                <g class="rot jr" transform="translate(9 0)"><path class="ink" d="M0 0l4 -14l-6 -12"/></g>
+                <circle class="j" r="5"/>
+              </g>
             </g>
           </g>
         </g>
       </g>
-    </g>
-  </svg>
+    </svg>
+  </div>
+
   <ul class="nav">
-    <li><a href="pages/about.html" data-p="about">about</a></li>
-    <li><a href="pages/experience.html" data-p="experience">experience</a></li>
-    <li><a href="pages/projects.html" data-p="projects">projects</a></li>
-    <li><a href="pages/research.html" data-p="research">research</a></li>
-    <li><a href="pages/photos.html" data-p="photos">photos</a></li>
-    <li><a href="resume.pdf" data-p="resume">resume</a></li>
+    <li><a href="/interests/" data-p="interests">Interests</a></li>
+    <li><a href="/experiences/" data-p="experiences">Experiences</a></li>
+    <li><a href="/projects/" data-p="projects">Projects</a></li>
+    <li><a href="/research/" data-p="research">Research</a></li>
+    <li><a href="/photos/" data-p="photos">Photos</a></li>
+    <li><a href="/resume.pdf" data-p="resume">Resume</a></li>
   </ul>
-  <footer><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#115;&#54;&#50;&#56;&#53;&#50;&#64;&#109;&#121;&#46;&#117;&#116;&#101;&#120;&#97;&#115;&#46;&#101;&#100;&#117;">contact</a> · <a href="https://github.com/KeshavSingh-0">github</a> · <a href="https://www.linkedin.com/in/keshav-us-singh">linkedin</a></footer>
+
+  <div id="contact"><!-- contact footer is filled in by js/site.js --></div>
 </main>
-<script src="js/plane.js"></script>
+<script src="/js/content.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/plane.js"></script>
 <script>
 (function () {
   var svg = document.querySelector('svg[role="img"]');   // the arm, not the logo in the header
   var arm = svg.querySelector('.arm');
 
-  // Pose from the URL hash, e.g. index.html#projects or index.html#grab-about.
+  // Pose from the URL hash, e.g. /#projects or /#grab-interests.
   var pose = location.hash.slice(1);
   if (pose) {
     svg.classList.add('p-' + pose.replace('grab-', ''));
