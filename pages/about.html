@@ -1,281 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Keshav Singh</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · Keshav Singh</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<main>
+<header>
+  <a class="home" href="../index.html"><svg viewBox="0 0 40 40"><path class="ink" d="M8 36h24M12 36v-4h16v4M20 32L14 18L28 9M28 9l4-2M28 9l3 3"/><circle cx="20" cy="32" r="2.5" class="ink"/><circle cx="14" cy="18" r="2.2" class="ink"/></svg>Keshav Singh</a>
+  <nav><a href="projects.html">projects</a> <a href="experience.html">experience</a> <a href="research.html">research</a> <a href="about.html" aria-current="page">about</a> <a href="photos.html">photos</a> <a href="../resume.pdf">resume</a></nav>
+</header>
 
-  <div id="site-header"></div>
+<h1>about</h1>
+<p>I grew up as a curious kid who found a lot of fun trying to get numbers to tell a nice story. Old habits die hard, and now I'm doing that with code and data. I like to build things that are just complicated enough to be interesting, but not so complicated that they need a manual to use. I also like to write about the things I learn, which is how this page came to be.</p>
 
-  <main class="wrap">
+<h2>outside of work</h2>
+<ul>
+  <li>long road trips across the country</li>
+  <li><a href="photos.html">film photography</a>, a habit I can't quite justify financially</li>
+  <li>sourdough, an ongoing and mostly losing battle</li>
+  <li>trivia, which my roommates have asked me to stop talking about</li>
+</ul>
 
-    <!-- ===== Page intro ===== -->
-    <section class="section--tight">
-      <p class="folio">About</p>
-      <h2 style="margin-top: var(--s2); max-width: 18ch;">The slightly longer story.</h2>
-      <p style="margin-top: var(--s3); font-size: 1.2rem;">
-        I grew up as a curious kid who found a lot of fun trying to get numbers to tell a nice story.
-        Old habits die hard, and now I'm doing that with code and data. I
-         like to build things that are just complicated enough to be interesting, but not so complicated that they need a manual to use. 
-        I also like to write about the things I learn, which is how this page came to be.
-      </p>
-    </section>
+<h2>currently</h2>
+<p class="sample">building: … · reading: … · fixing: …</p>
 
-    <hr class="divider" />
-
-    <!-- ===== Module 01: Education ===== -->
-    <section class="section--tight">
-      <div class="module">
-        <div class="module__head">
-          <span class="module__num">01</span>
-          <h3>Education</h3>
-        </div>
-
-        <!-- UT Austin -->
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/education/UTtower.jpeg'); background-position: center 70%;">
-          <div class="entry__when">Aug 2026 — May 2030 (expected)</div>
-          <div>
-            <p class="entry__role">B.S. Computer Science</p>
-            <p class="entry__role">Minor in Robotics</p>
-            <p class="entry__place">The University of Texas at Austin</p>
-            <p class="entry__location">Austin, TX</p>
-            <p style="margin-top: var(--s1);">
-              Incoming Computer Science student. I plan to focus on the intersection of machine learning and data visualization.
-              I'm a part of the Robotics Honors program, where I learn about the hardware side of things and get to build some fun projects.
-              I spend most of my electives on machine learning,
-              databases, and the surprisingly deep art of making a chart not lie.
-            </p>
-            
-            <div class="tag-row">
-              <span class="pill">GPA: N/A</span>
-              <span class="pill">Robotics Honors</span>
-            </div>
- 
-          
-          </div>
-        </div>
-
-        <!-- Hill Country College Prep -->
-        <div class="entry photo-bg entry--card" 
-              style="--bg: url('../assets/about/education/hill-country.jpg'); background-position: center 30%;"
-              >
-          <div class="entry__when">Aug 2022 — May 2026</div>
-          <div>
-            <p class="entry__role">Valedictorian</p>
-            <p class="entry__place">Hill Country College Preparatory High School</p>
-            <p class="entry__location">Bulverde, TX</p>
-            <p style="margin-top: var(--s1);">
-              Explored my interest in robotics and data science with many independent projects, competitions, internships, clubs, and research. Participated in Computer Science, Current Events, Number Sense, and Mathematics competitions. Graduated as valedictorian with a 4.0 GPA, and a long list of awards and honors.
-            </p>
-            <div class="tag-row">
-              <span class="pill">Rank: 1/41</span>
-              <span class="pill">GPA: 4.0</span>
-              <span class="pill">Magna Cum Laude</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ===== Module 02: Experience ===== -->
-    <section class="section--tight">
-      <div class="module">
-        <div class="module__head">
-          <span class="module__num">02</span>
-          <h3>Experience &amp; Internships</h3>
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/experience/bedrock.jpeg'); background-position: center 45%;">
-          <div class="entry__when">Aug 2025 - April 2026</div>
-          <div>
-            <p class="entry__role">Data Science Intern</p>
-            <p class="entry__place">Bedrock Data Solutions</p>
-            <p style="margin-top: var(--s1);">
-              Placeholder text bc I actually did do things, I just need to find a unique way of putting it.
-            </p>
-          </div>
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/experience/american-tenet.jpg'); background-position: center 30%;">
-          <div class="entry__when">Summer 2025</div>
-          <div>
-            <p class="entry__role">AI/ML Intern</p>
-            <p class="entry__place">American Tenet</p>
-            <p style="margin-top: var(--s1);">
-              Same deal, I did stuff, I just need to figure out how to say it without sounding like a robot wrote it.
-            </p>
-          </div>
-        </div>
-
-         <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/experience/tutor.jpeg')">
-          <div class="entry__when">Oct 2024 - May 2025</div>
-          <div>
-            <p class="entry__role">Mathematics and Computer Science Tutor</p>
-            <p class="entry__place">Hill Country College Preparatory High School</p>
-            <p style="margin-top: var(--s1);">
-              Same deal, I did stuff, I just need to figure out how to say it without sounding like a robot wrote it.
-            </p>
-          </div>
-        </div>
-
-
-        
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ===== Module 03: Leadership ===== -->
-    <section class="section--tight">
-      <div class="module">
-        <div class="module__head">
-          <span class="module__num">03</span>
-          <h3>Leadership &amp; Organizations</h3>
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/leadership/dads.jpeg'); background-position: center 30%;">
-          <div class="entry__when">Aug 2022 - May 2026</div>
-          <div>
-            <p class="entry__role">President</p>
-            <p class="entry__place">DADS Robotics (#3 & #10518)</p>
-            <p style="margin-top: var(--s1);">
-              Grew team from 7 to nearly 100 members, building structures for training, strategy, scouting, and technical development.
-              Led robot design and match strategy, contributing to BEST State 2nd Place and FRC Rookie All-Star to World Championship qualification.
-            </p>
-          </div>
-        
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/leadership/mualphatheta.jpg'); background-position: center 40%;">
-          <div class="entry__when">2023 — present</div>
-          <div>
-            <p class="entry__role">President</p>
-            <p class="entry__place">Math Honor Society</p>
-            <p style="margin-top: var(--s1);">
-              Coordinated local and regional math competition preparation, as well as peer tutoring sessions to support students.
-              Developed leadership roles, secured funding, and fostered community involvement through outreach initiatives and partnerships.
-            </p>          
-          </div>
-          
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/leadership/rockets.jpg'); background-position: center 30%;">
-          <div class="entry__when">2023 — present</div>
-          <div>
-            <p class="entry__role">Vice-President</p>
-            <p class="entry__place">Rocketry Club</p>
-            <p style="margin-top: var(--s1);">
-              Co-founded rocketry team and led development of sensor systems, control code, and flight-data collection pipelines.
-              Guided the team to an approx. 120th national ranking while establishing engineering and safety procedures for a new program.
-            </p>          
-          </div>
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/leadership/nhs.jpg'); background-position: center 35%;">
-          <div class="entry__when">2023 — present</div>
-          <div>
-            <p class="entry__role">Vice-President</p>
-            <p class="entry__place">National Honor Society</p>
-            <p style="margin-top: var(--s1);">
-              Led brainstorming and development of community outreach initiatives, laying the groundwork for future NHS service projects.
-Helped establish Math and Presentation Centers after district funding cuts, strengthening schoolwide academic support.
-            </p>          
-          </div>
-        </div>
-     
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ===== Module 04: Awards ===== -->
-    <section class="section--tight">
-      <div class="module">
-        <div class="module__head">
-          <span class="module__num">04</span>
-          <h3>Awards &amp; Honors</h3>
-        </div>
-
-
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/awards/cac26.jpg'); background-position: center 15%;">
-          <div class="entry__when">2026</div>
-          <div>
-            <p class="entry__role">Champion</p>
-            <p class="entry__place">Congressional App Challenge 2026</p>
-          </div>
-        </div>
-
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/awards/cac25.jpg'); background-position: center 30%;">
-          <div class="entry__when">2025</div>
-          <div>
-            <p class="entry__role">Champion</p>
-            <p class="entry__place">Congressional App Challenge 2025</p>
-          </div>
-        </div>
-      
-        <div class="entry photo-bg entry--card" style="--bg: url('../assets/about/awards/frcworlds.jpg'); background-position: center 25%;">
-          <div class="entry__when">2024</div>
-          <div>
-            <p class="entry__role">World Championship Qualifier</p>
-            <p class="entry__place">FIRST Robotics</p>
-          </div>
-        </div>
-      
-      
-      
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ===== Module 05: Hobbies ===== -->
-    <section class="section--tight">
-      <div class="module" style="margin-bottom: 0;">
-        <div class="module__head">
-          <span class="module__num">05</span>
-          <h3>Outside the terminal</h3>
-        </div>
-        <p>
-          When I'm not staring at a screen: long roadtrips across the country, an ongoing and
-          mostly losing battle with sourdough, and a film-photography habit I can't quite justify
-          financially. I also collect trivia knowledge, which my roommates have asked me to stop
-          talking about.
-        </p>
-        <div class="tag-row" style="margin-top: var(--s3);">
-          <span class="pill">Travel</span>
-          <span class="pill">Film photography</span>
-          <span class="pill">Sourdough</span>
-          <span class="pill">Trivia</span>
-        </div>
-
-        <div class="photo-grid">
-          <figure class="photo">
-            <!-- <img src="../assets/hobby-1.jpg" alt="Describe the photo" /> -->
-            <figcaption>[ photo 1 ]</figcaption>
-          </figure>
-          <figure class="photo">
-            <!-- <img src="../assets/hobby-2.jpg" alt="Describe the photo" /> -->
-            <figcaption>[ photo 2 ]</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <div id="site-footer"></div>
-
-  <script src="../js/main.js"></script>
+<footer><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#115;&#54;&#50;&#56;&#53;&#50;&#64;&#109;&#121;&#46;&#117;&#116;&#101;&#120;&#97;&#115;&#46;&#101;&#100;&#117;">contact</a> · <a href="https://github.com/KeshavSingh-0">github</a> · <a href="https://www.linkedin.com/in/keshav-singh-74254b288">linkedin</a></footer>
+</main>
 </body>
 </html>
