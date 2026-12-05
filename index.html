@@ -6,16 +6,18 @@
 <title>Keshav Singh</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/theme.js"></script>
 <style>
   /* Home page only. The shared look is in css/site.css. */
-  .lede { margin: 4px 0 0; color: #555; }
-  .intro { min-height: 80vh; padding-top: 40px; }
+  .lede { margin: 4px 0 0; color: var(--muted); }
+  .intro { min-height: 58vh; padding-top: 40px; }
   .pitch { font-size: 19px; line-height: 1.5; max-width: 34em; min-height: 6.5em; margin: 20px 0 0; }
 
   .stage svg { display: block; width: 100%; height: auto; margin-top: 8px; }
-  .stage svg a text { font-size: 20px; fill: #1a1a1a; text-decoration: underline; text-underline-offset: 4px; }
-  .stage svg a:hover text, .stage svg a:focus text { fill: #b5401f; }
+  .stage svg a text { font-size: 20px; fill: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .stage svg a:hover text, .stage svg a:focus text { fill: var(--accent); }
   .rot { transition: transform .6s cubic-bezier(.5,0,.2,1); }
+  .j { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; }
   .arm { --s: -20deg; --e: 70deg; --g: 22deg; }
   .sh { transform: rotate(var(--s)); }  .el { transform: rotate(var(--e)); }
   .jl { transform: rotate(calc(var(--g) * -1)); }  .jr { transform: rotate(var(--g)); }

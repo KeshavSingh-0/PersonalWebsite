@@ -2,7 +2,7 @@
    site.js: builds the header, contact footer and page bodies from js/content.js.
    You shouldn't need to edit this file. Edit content.js instead.
    Each inner page is an empty <main id="app"> with <body data-page="...">.
-   The home page has <div id="masthead"> and <div id="contact"> slots.
+   The home page and 404 page have <div id="masthead"> and <div id="contact"> slots.
    ===================================================================== */
 (function () {
   var S = window.SITE;
@@ -31,6 +31,14 @@
   }
   function sampleClass(todo) { return todo ? ' class="sample"' : ''; }
 
+  // A collapsible box. The id goes on the <details> so a link to it can open it.
+  function box(id, cls, summary, body) {
+    return '<details class="box' + (cls || '') + '"' + (id ? ' id="' + esc(id) + '"' : '') + '>' +
+      '<summary>' + summary + '</summary>' +
+      '<div class="body">' + body + '</div>' +
+      '</details>';
+  }
+
   // A grid of photos with captions underneath. Each photo can link to the entry it belongs to.
   // Without a src it's a grey placeholder box.
   function photoGrid(list, cls) {
@@ -45,19 +53,18 @@
     }).join('') + '</div>';
   }
 
-  // Timeline: { id, when, title, detail, todo }. The id lets photos link straight to the entry.
+  // Timeline entry: { id, when, title, detail, todo }. Each one is a box that opens to show its detail.
   function timeline(items) {
     return '<ul class="tl">' + items.map(function (it) {
-      var id = it.id ? ' id="' + esc(it.id) + '"' : '';
-      return '<li' + id + '>' +
-        '<div class="when">' + esc(it.when) + '</div>' +
-        '<b>' + esc(it.title) + '</b>' +
-        (it.detail ? '<div class="detail' + (it.todo ? ' sample' : '') + '">' + it.detail + '</div>' : '') +
-        '</li>';
+      var summary = '<span class="when">' + esc(it.when) + '</span><b>' + esc(it.title) + '</b>';
+      var body = it.detail
+        ? '<p' + (it.todo ? ' class="sample"' : '') + '>' + it.detail + '</p>'
+        : '';
+      return '<li>' + box(it.id, '', summary, body) + '</li>';
     }).join('') + '</ul>';
   }
 
-  // One project: a section with its own id, reached at /projects/#slug.
+  // One project: a box with its name and dates showing, and everything else behind it.
   function projectBlock(p) {
     var links = (p.links || []).length
       ? '<p class="meta">' + p.links.map(function (l) {
@@ -72,14 +79,13 @@
       var caption = s.caption ? '<p class="meta">' + esc(s.caption) + '</p>' : '';
       return heading + body + caption;
     }).join('');
-    return '<section class="project" id="' + esc(p.slug) + '">' +
-      '<h2>' + esc(p.name) + '</h2>' +
-      '<p class="meta">' + esc(p.when) + (p.tools ? ' · ' + p.tools : '') + '</p>' +
-      '<p class="blurb">' + p.summary + '</p>' +
+    var summary = '<h2>' + esc(p.name) + '</h2>' +
+      '<p class="meta">' + esc(p.when) + (p.tools ? ' · ' + p.tools : '') + '</p>';
+    var body = '<p class="blurb">' + p.summary + '</p>' +
       links +
       photoGrid(p.photos, 'figs') +
-      sections +
-      '</section>';
+      sections;
+    return box(p.slug, ' project', summary, body);
   }
 
   // ---------- header and contact footer (same on every page) ----------
@@ -88,7 +94,8 @@
       '<a class="home" href="/">' + LOGO + esc(S.name) + '</a>' +
       '<nav>' + NAV.map(function (n) {
         return '<a href="' + n.href + '"' + (n.key === current ? ' aria-current="page"' : '') + '>' + n.label + '</a>';
-      }).join('') + '</nav>' +
+      }).join('') +
+      '<button type="button" class="theme" data-theme-toggle>Dark</button></nav>' +
       '</header>';
   }
 
@@ -164,14 +171,30 @@
     }
   };
 
+  // Open the box a link points at (a project, entry or award) and scroll to it.
+  // Links from the photos page and the jump menus rely on this.
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    var box = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if (box) box.open = true;
+    el.scrollIntoView();
+  }
+
   // ---------- render ----------
   if (app && pages[page]) {
     app.innerHTML = header(page) + pages[page]() + contact();
   }
 
-  // Home page slots: the masthead and the contact footer.
+  // Home page and 404 page slots: the masthead and the contact footer.
   var masthead = document.getElementById('masthead');
   if (masthead) masthead.outerHTML = header('');
   var footerSlot = document.getElementById('contact');
   if (footerSlot) footerSlot.outerHTML = contact();
+
+  if (window.themeLabels) window.themeLabels();
+
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 })();

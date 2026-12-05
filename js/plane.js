@@ -27,11 +27,13 @@
     'html.plane-on::-webkit-scrollbar{display:none}' +
     '#plane-track{position:fixed;top:0;right:0;height:100vh;z-index:40;pointer-events:none}' +
     '#plane-track svg{display:block;width:100%;height:100%;overflow:visible}' +
-    '#plane-track .track{fill:none;stroke:#8a93a6;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0.1 9;opacity:.8}' +
-    '#plane-track .done{fill:none;stroke:#b5401f;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0.1 9}' +
+    '#plane-track .track{fill:none;stroke:var(--track);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0.1 9;opacity:.8}' +
+    '#plane-track .done{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0.1 9}' +
     '#plane-track .hit{fill:none;stroke:transparent;stroke-width:30;pointer-events:stroke;cursor:pointer;touch-action:none}' +
     '#plane-track .plane{pointer-events:auto;cursor:grab;touch-action:none}' +
     '#plane-track .plane.dragging{cursor:grabbing}' +
+    '#plane-track .plane-body{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}' +
+    '#plane-track .plane-fold{fill:none;stroke:var(--ink);stroke-width:1.2}' +
     '@media print{#plane-track{display:none !important}}';
   document.head.appendChild(style);
 
@@ -48,8 +50,8 @@
       '<path class="done" mask="url(#plane-mask)"/>' +
       '<path class="hit"/>' +
       '<g class="plane">' +
-        '<path d="M0 -16 L11 13 L0 7 L-11 13 Z" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<path d="M0 -16 L0 7" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>' +
+        '<path class="plane-body" d="M0 -16 L11 13 L0 7 L-11 13 Z"/>' +
+        '<path class="plane-fold" d="M0 -16 L0 7"/>' +
       '</g>' +
     '</svg>';
   document.body.appendChild(root);

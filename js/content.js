@@ -125,9 +125,9 @@ window.SITE = {
 
   /* ---------- Experiences page: awards ---------- */
   awards: [
-    { id: 'cac-2026', when: '2026', title: 'Champion, Congressional App Challenge' },
-    { id: 'cac-2025', when: '2025', title: 'Champion, Congressional App Challenge' },
-    { id: 'frc-2024', when: '2024', title: 'World Championship Qualifier, FIRST Robotics' },
+    { id: 'cac-2026', when: '2026', title: 'Champion, Congressional App Challenge', detail: 'Two or three lines on what you built and what the judges saw.', todo: true },
+    { id: 'cac-2025', when: '2025', title: 'Champion, Congressional App Challenge', detail: 'Two or three lines on what you built and what the judges saw.', todo: true },
+    { id: 'frc-2024', when: '2024', title: 'World Championship Qualifier, FIRST Robotics', detail: 'Two or three lines on the team, the season, and your role.', todo: true },
   ],
 
   /* ---------- Research page ---------- */
