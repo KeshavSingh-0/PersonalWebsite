@@ -6,14 +6,12 @@
 <title>Keshav Singh</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
-<script src="/js/theme.js"></script>
 <style>
   /* Home page only. The shared look is in css/site.css. */
   .lede { margin: 4px 0 0; color: var(--muted); }
-  .intro { min-height: 58vh; padding-top: 40px; }
-  .pitch { font-size: 19px; line-height: 1.5; max-width: 34em; min-height: 6.5em; margin: 20px 0 0; }
+  .intro { margin-bottom: 0; }
 
-  .stage svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .stage svg { display: block; width: 100%; height: auto; margin-top: 0; }
   .stage svg a text { font-size: 20px; fill: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
   .stage svg a:hover text, .stage svg a:focus text { fill: var(--accent); }
   .rot { transition: transform .6s cubic-bezier(.5,0,.2,1); }
@@ -49,11 +47,13 @@
   <section class="intro">
     <h1>Keshav Singh</h1>
     <p class="lede">I build robots and the software that runs them.</p>
-    <p class="pitch sample">Your elevator pitch goes here: two or three sentences on who you are, what you're building, and what you want to do next.</p>
+    <p class="lede sample">Subheader line two goes here.</p>
+    <p class="lede sample">Subheader line three goes here.</p>
+    <p class="lede sample">Subheader line four goes here.</p>
   </section>
 
   <div class="stage">
-    <svg viewBox="0 70 600 350" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
+    <svg viewBox="0 120 600 290" role="img" aria-label="Line drawing of a robot arm that follows your cursor and points at the menu">
       <a href="/interests/" class="l-interests" data-p="interests"><text x="100" y="307" text-anchor="end">Interests</text></a>
       <a href="/experiences/" class="l-experiences" data-p="experiences"><text x="139" y="205" text-anchor="end">Experiences</text></a>
       <a href="/projects/" class="l-projects" data-p="projects"><text x="241" y="146" text-anchor="middle">Projects</text></a>
