@@ -18,13 +18,15 @@
      - todo: true marks placeholder text. It shows in grey italics; remove it once
        the real text is in.
      - Timelines and project lists are newest first.
-     - Phone: set `phone` below (e.g. '(512) 555-0123'). Until then the footer shows
-       a grey "phone number" placeholder.
+     - Phone is stored base64-encoded, so it isn't readable as plain text in the page
+       source, and js/site.js decodes it when the footer is built. To change it, run
+       `printf '%s' 'NUMBER' | base64` and paste the output. Leave it '' to show a
+       grey "phone number" placeholder.
    ===================================================================== */
 window.SITE = {
   name: 'Keshav Singh',
   email: 'keshav.us.singh@gmail.com',
-  phone: '',
+  phone: 'NzI2LTIwMy0xMTEz',
   github: 'https://github.com/KeshavSingh-0',
   linkedin: 'https://www.linkedin.com/in/keshav-us-singh',
 

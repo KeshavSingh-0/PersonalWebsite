@@ -93,8 +93,12 @@
   }
 
   function contact() {
-    var phone = S.phone
-      ? '<a href="tel:' + esc(S.phone.replace(/[^+\d]/g, '')) + '">' + esc(S.phone) + '</a>'
+    // The phone is stored base64-encoded (see js/content.js), so simple scrapers reading the HTML miss it.
+    var number = '';
+    try { number = S.phone ? atob(S.phone) : ''; } catch (e) { number = ''; }
+    var digits = number.replace(/\D/g, '');
+    var phone = number
+      ? '<a href="tel:+1' + esc(digits) + '">' + esc(number) + '</a>'
       : '<span class="sample">phone number</span>';
     return '<footer class="contact">' +
       '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>' +
