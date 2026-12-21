@@ -6,7 +6,7 @@
        { src: 'assets/your/photo.jpg', caption: 'Shown underneath', alt: 'For screen readers',
          link: '/experiences/#some-entry' }
      Clicking a photo takes people to the entry it belongs to. The link uses that
-     entry's id (for example /experiences/#bedrock or /projects/#tempo).
+     entry's id (for example /experiences/#bedrock or /projects/#semiflow).
 
    ENTRIES
      Copy an existing { ... } block, change the text, and keep the commas.
@@ -154,59 +154,63 @@ window.SITE = {
       links: [],
     },
     {
-      slug: 'tempo',
-      name: 'Tempo',
-      when: '2025',
-      tools: 'Python · FastAPI · React · SQLite',
-      summary: 'A study-rhythm tracker that shows how long you actually focus versus how long you think you focus.',
-      sections: [
-        {
-          body: "A study-rhythm tracker that watches how long you actually focus versus how long you think you focus. Won 2nd place at HackTX. The honest insight: most people overestimate their focus by about 40%, and the app gently calls them on it.",
-        },
-      ],
+      slug: 'nlp-latex-parser',
+      name: 'NLP LaTeX Parser',
+      when: 'Oct 2026 – Present',
+      tools: 'PyTorch · React · TypeScript · WXT',
+      summary: 'A browser extension that turns handwritten math into clean LaTeX.',
       photos: [],
+      sections: [
+        { body: "I'm the Chief ML Engineer on the Texas Luminescence team building it. The model is a lightweight PyTorch sequence model, a CNN with a bidirectional GRU and CTC decoding, trained on Google Research's MathWriting dataset of handwritten math. The extension itself is built with React, TypeScript, and WXT." },
+      ],
       links: [],
     },
     {
-      slug: 'greenline',
-      name: 'Greenline',
-      when: '2024',
-      tools: 'Python · scikit-learn · Pandas',
-      summary: 'A model that predicts Austin bus delays from weather and time of day.',
-      sections: [
-        {
-          body: "A small model that predicts Austin bus delays from weather and time of day. It's right about two times out of three, which is roughly two times better than my own guessing.",
-        },
-      ],
+      slug: 'american-dynamism-tracker',
+      name: 'American Dynamism Tracker',
+      when: 'Feb 2026',
+      tools: 'Vercel · Supabase · RAG',
+      summary: 'A civic-tech app that checks where its information comes from before it shows it to you.',
       photos: [],
+      sections: [
+        { body: "A full-stack app I designed and deployed on Vercel, with Supabase as the backend. A retrieval-augmented generation (RAG) pipeline handles data authentication and source verification, so the app can point to the sources behind what it says. It won 1st place in the 2025 Congressional App Challenge." },
+      ],
       links: [],
     },
     {
-      slug: 'marginalia',
-      name: 'Marginalia',
-      when: '2024',
-      tools: 'Go · SQLite · CLI',
-      summary: 'A command-line tool that turns e-reader highlights into a searchable archive.',
-      sections: [
-        {
-          body: "A command-line tool that pulls every highlight out of my e-reader and turns them into a searchable archive. Built it because I kept losing good quotes. Now I lose them in a much more organized way.",
-        },
-      ],
+      slug: 'windtrace',
+      name: 'WINDTRACE',
+      when: 'Aug 2025',
+      tools: 'YOLOv5 · Computer vision',
+      summary: 'A computer vision model that finds and classifies ground features in aerial drone footage.',
       photos: [],
+      sections: [
+        { body: "I collected the training data myself on live field drone flights, then augmented it so the model would hold up across different terrain and lighting. The detector is a YOLOv5 model trained to spot and classify geographic ground features from above." },
+      ],
       links: [],
     },
     {
-      slug: 'dormcast',
-      name: 'Dormcast',
-      when: '2023',
-      tools: 'JavaScript · Node.js · Raspberry Pi',
-      summary: "A tiny site that tells my dorm floor whether the laundry machines are free.",
-      sections: [
-        {
-          body: "My first real project: a tiny site that tells my dorm floor whether the laundry machines are free. Sensors were duct tape and hope, but it worked, and people actually used it.",
-        },
-      ],
+      slug: 'martian-habitation-sites',
+      name: 'ML-Based Identification of Martian Habitation Sites',
+      when: 'May 2025',
+      tools: 'Python · TensorFlow/Keras · scikit-learn',
+      summary: 'Independent AP Research on whether machine learning can find places on Mars that look like habitable Earth terrain.',
       photos: [],
+      sections: [
+        { body: "I used an ImageNet-pretrained VGG16 to pull terrain features from NASA JPL's HiRISE images of Mars and OpenEarthMap images of Earth, then grouped them with K-means clustering. The clusters suggested 11 Martian sites that look like habitable Earth regions. I wrote up the whole thing as an APA-format paper." },
+      ],
+      links: [],
+    },
+    {
+      slug: 'semiflow',
+      name: 'Semiflow',
+      when: 'Mar 2025',
+      tools: 'Java · JavaFX',
+      summary: 'An interactive particle simulator that helps students see fluid dynamics by playing with it.',
+      photos: [],
+      sections: [
+        { body: "I built the simulation logic and the UI in Java and JavaFX. The goal was to make advanced fluid dynamics feel like something you can poke at, and the tool adapts to different skill levels. It won 1st place in the 2024 Congressional App Challenge." },
+      ],
       links: [],
     },
   ],
