@@ -58,7 +58,7 @@ window.SITE = {
     },
     {
       id: 'bedrock',
-      when: 'Aug 2025 – Apr 2026',
+      when: 'Dec 2025 – Mar 2026',
       title: 'Data Science Intern, Bedrock Data Solutions',
       detail: "Remote. Most of the job was turning messy electoral and demographic records, over 5 million data points, into something a person could actually analyze. Then I built data models in proprietary software and made Python visualizations so the team could spot district-level patterns and voter file irregularities.",
     },
@@ -101,19 +101,19 @@ window.SITE = {
     },
     {
       id: 'math-honor-society',
-      when: '2023 – Present',
-      title: 'President, Math Honor Society',
+      when: 'Oct 2024 – May 2026',
+      title: 'Founder/President, Math Honor Society',
       detail: 'Coordinated local and regional math competition prep and peer tutoring. Secured funding and ran outreach with partner groups.',
     },
     {
       id: 'rocketry',
-      when: '2023 – Present',
+      when: 'Sep 2022 – May 2026',
       title: 'Vice President, Rocketry Club',
       detail: 'Co-founded the rocketry team and led sensor systems, control code, and flight-data pipelines. Guided the team to about 120th nationally while setting up engineering and safety procedures.',
     },
     {
       id: 'nhs',
-      when: '2023 – Present',
+      when: 'May 2025 – May 2026',
       title: 'Vice President, National Honor Society',
       detail: 'Led community outreach and helped establish the Math and Presentation Centers after district funding cuts.',
     },
@@ -140,21 +140,16 @@ window.SITE = {
      links:    [{ label, href }]  (add your repo or demo here) */
   projects: [
     {
-      slug: 'desktop-robot-arm',
-      name: 'Desktop Robot Arm',
-      when: '2026',
-      tools: '<span class="sample">Role · tools used</span>',
-      summary: '<span class="sample">Wiring, control code, and calibration</span>',
-      photos: [
-        // Grey box until the photo exists. To use a real photo, add src: 'assets/...'.
-        { height: 240, caption: 'Fig. 1 · The arm with its controller' },
-      ],
+      slug: 'eye-tracker',
+      name: 'Eye Tracker',
+      when: 'Dec 2026',
+      tools: 'ESP32 · Arduino IDE · Python · OpenCV · pygame',
+      summary: 'Look at something, and the arm goes there. A low-cost wearable eye tracker that drives a real robot arm in real time, built by a team for assistive robotics.',
+      photos: [],
       sections: [
-        { heading: 'The Problem', body: 'Two or three sentences on what you set out to do and why.', todo: true },
-        { heading: 'What I Built', body: 'What you did yourself: wiring, control code, calibration. Links to code go inline, like <u>this</u>.', todo: true },
-        // Replace with { heading: 'Demo', video: 'assets/.../poster.jpg', caption: '...' } once the clip exists.
-        { heading: 'Demo', body: 'Demo clip goes here. Add a video or a poster image, and it becomes a play button.', todo: true },
-        { heading: 'What I Learned', body: 'One honest paragraph, including what went wrong.', todo: true },
+        { heading: 'The Problem', body: "If you can't use your hands, the way you point at something matters. Our goal was a wearable eye tracker cheap enough to build and good enough to aim a robot arm, not just move a cursor." },
+        { heading: 'What I Built', body: "I owned the hardware and the arm. An ESP32 drives the servos through a PCA9685 driver, and I wrote the firmware for coordinated four-joint moves, so the base, shoulder, and elbow move together instead of interrupting each other. On the Python side, gaze output becomes 3D targets, goes to the ESP32 over serial, and inverse kinematics works out the joint angles. There's also a pygame controller with joint limits, stick deadzones, and a stop button, because a robot arm should always have one." },
+        { heading: 'Working With a Team', body: "Teammates built the gaze model: a TinyUNet segments the pupils, and pye3d builds a 3D model of the eye to estimate where you're looking. I connected that output to the hardware and learned the whole pipeline well enough to debug it end to end." },
       ],
       links: [],
     },
@@ -219,8 +214,6 @@ window.SITE = {
   /* ---------- Photos page: the collage ----------
      Each photo shows under its caption and links to the entry it belongs to. */
   collage: [
-    // Grey box until the photo exists. To use a real photo, add { src: 'assets/...', alt: '...' }.
-    { height: 240, caption: 'Desktop Robot Arm, 2026', link: '/projects/#desktop-robot-arm' },
     { src: 'assets/about/education/UTtower.jpeg', caption: 'The University of Texas at Austin', alt: 'The UT Austin tower', link: '/experiences/#ut-austin' },
     { src: 'assets/about/education/hill-country.jpg', caption: 'Hill Country College Prep', alt: 'Hill Country College Prep', link: '/experiences/#hill-country' },
     { src: 'assets/about/experience/bedrock.jpeg', caption: 'Bedrock Data Solutions', alt: 'Bedrock Data Solutions', link: '/experiences/#bedrock' },
