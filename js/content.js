@@ -45,7 +45,7 @@ window.SITE = {
       { text: 'Sourdough, an ongoing and mostly losing battle' },
       { text: 'Trivia, which my roommates have asked me to stop talking about' },
     ],
-    currently: { text: 'Building: … · Reading: … · Fixing: …', todo: true },
+    currently: { text: "Building a handwriting-to-LaTeX browser extension with Texas Luminescence, where I'm Chief ML Engineer. Starting in reinforcement learning with UT's DiRP group." },
   },
 
   /* ---------- Experiences page: work ---------- */
@@ -54,28 +54,24 @@ window.SITE = {
       id: 'research-appointment',
       when: 'Dec 2026 – Now',
       title: 'Research Appointment, Single-Cell CNV Project',
-      detail: "Dr. Zheng Xia's lab · two-month paid appointment",
+      detail: "Just started in Dr. Zheng Xia's lab. It's a two-month paid appointment that could be extended. I'm working on deep learning models that read copy-number patterns out of single-cell RNA-seq data.",
     },
     {
       id: 'bedrock',
       when: 'Aug 2025 – Apr 2026',
       title: 'Data Science Intern, Bedrock Data Solutions',
-      detail: 'Two or three lines on what you did.',
-      todo: true,
+      detail: "Remote. Most of the job was turning messy electoral and demographic records, over 5 million data points, into something a person could actually analyze. Then I built data models in proprietary software and made Python visualizations so the team could spot district-level patterns and voter file irregularities.",
     },
     {
       id: 'american-tenet',
       when: 'Summer 2025',
       title: 'AI/ML Intern, American Tenet',
-      detail: 'Two or three lines on what you did.',
-      todo: true,
+      detail: "I took a UAV object-detection pipeline from a concept to a working MVP, building and testing PyTorch models and preparing the training data behind them. It reached 70%+ accuracy, and its outputs fed the motion-planning navigation. A lot of the real learning happened on live test flights with a team of 30+ engineers, debugging models in the field.",
     },
     {
       id: 'tutoring',
       when: 'Oct 2024 – May 2025',
       title: 'Math and Computer Science Tutor, Hill Country College Prep',
-      detail: 'Two or three lines on what you did.',
-      todo: true,
     },
   ],
 
@@ -85,7 +81,7 @@ window.SITE = {
       id: 'ut-austin',
       when: 'Aug 2026 – May 2030 (expected)',
       title: 'The University of Texas at Austin',
-      detail: 'B.S. Computer Science, minor in Robotics. Robotics Honors program, focused on machine learning and data visualization.',
+      detail: "B.S. Computer Science, minor in Robotics. I'm in Texas Robotics Honors and the Freshman Research Initiative, where Robot Learning was my first-choice stream.",
     },
     {
       id: 'hill-country',
@@ -125,16 +121,15 @@ window.SITE = {
 
   /* ---------- Experiences page: awards ---------- */
   awards: [
-    { id: 'cac-2026', when: '2026', title: 'Champion, Congressional App Challenge', detail: 'Two or three lines on what you built and what the judges saw.', todo: true },
-    { id: 'cac-2025', when: '2025', title: 'Champion, Congressional App Challenge', detail: 'Two or three lines on what you built and what the judges saw.', todo: true },
-    { id: 'frc-2024', when: '2024', title: 'World Championship Qualifier, FIRST Robotics', detail: 'Two or three lines on the team, the season, and your role.', todo: true },
+    { id: 'cac-2026', when: '2026', title: 'Champion, Congressional App Challenge' },
+    { id: 'cac-2025', when: '2025', title: 'Champion, Congressional App Challenge', detail: "American Dynamism Tracker, a full-stack civic-tech app on Vercel and Supabase. The retrieval pipeline checks where the data comes from before it shows it to anyone. Judged on execution and civic impact." },
+    { id: 'frc-2024', when: '2024', title: 'World Championship Qualifier, FIRST Robotics' },
   ],
 
   /* ---------- Research page ---------- */
   research: {
     meta: "What I'm working on in the lab.",
-    body: "A few sentences on the question, the data, and what you've found so far. The single-cell CNV project with Dr. Zheng Xia's lab goes here.",
-    todo: true,
+    body: "The question is how to read copy-number changes out of single-cell RNA-seq data well enough to see tumor subclones, tell malignant cells from normal ones, and maybe match a primary tumor to the cells in its metastases. My part is the deep learning side: 1D convolutional networks that learn from inferred copy-number profiles. I'm helping build those models and benchmark them against standard machine learning and transformer approaches.",
     photos: [],
   },
 
