@@ -63,14 +63,14 @@ header {
 .home:hover { color: var(--accent); }
 .ink { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 15px; }
-header nav a { color: var(--muted); text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 15px; margin: -8px -6px; }
+header nav a { display: inline-block; color: var(--muted); text-decoration: none; padding: 10px 6px; min-height: 44px; box-sizing: border-box; }
 header nav a:hover { color: var(--accent); }
 header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Small jump links at the top of a page, e.g. Experience / Education / Leadership / Awards */
-.jump { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; font-size: 14px; }
-.jump a { color: var(--muted); text-decoration: none; }
+.jump { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 12px -6px 0; font-size: 14px; }
+.jump a { display: inline-block; color: var(--muted); text-decoration: none; padding: 10px 6px; }
 .jump a:hover { color: var(--accent); }
 
 /* ---------- Contact footer (same on every page) ---------- */
@@ -79,14 +79,27 @@ footer.contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 8px 6px;
   font-size: 15px;
   color: var(--muted);
 }
-footer.contact a { color: inherit; text-decoration: none; }
-footer.contact a:hover { color: var(--accent); }
+footer.contact > a { display: inline-block; padding: 10px 2px; color: inherit; text-decoration: none; }
+footer.contact > a:hover { color: var(--accent); }
 footer.contact .dot { color: var(--placeholder); }
-.icon-link { display: inline-flex; align-items: center; }
+/* The icons are one flex item, so a line break can't strand a lone "·" next to nothing. */
+.contact-icons { display: inline-flex; align-items: center; gap: 2px; }
+.contact-icons::before { content: "·"; color: var(--placeholder); margin-right: 10px; }
+/* Visible icon stays small; the tappable area (via padding, offset by a matching negative
+   margin) is close to the 44px phones expect, without widening the footer's layout. */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px;
+  margin: -13px -3px;
+  border-radius: 8px;
+}
+.icon-link:hover, .icon-link:focus-visible { background: rgba(255, 255, 255, 0.08); }
 .icon { display: block; width: 18px; height: 18px; }
 
 /* ---------- Collapsible boxes (projects, experiences, awards) ---------- */

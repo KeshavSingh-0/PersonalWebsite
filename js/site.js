@@ -110,9 +110,10 @@
     return '<footer class="contact">' +
       '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>' +
       '<span class="dot">·</span>' + phone +
-      '<span class="dot">·</span>' +
+      '<span class="contact-icons">' +
       '<a class="icon-link" href="' + esc(S.github) + '" aria-label="GitHub">' + ICON_GITHUB + '</a>' +
       '<a class="icon-link" href="' + esc(S.linkedin) + '" aria-label="LinkedIn">' + ICON_LINKEDIN + '</a>' +
+      '</span>' +
       '</footer>';
   }
 
